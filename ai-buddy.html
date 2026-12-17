@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIGGS Buddy | Your Career Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="ai-chat-navbar">
+    <a href="index.html" class="ai-brand">GIGGS<span>.</span></a>
+    <a href="index.html" class="ai-back-link">← Back to Home</a>
+</header>
+
+<main class="ai-chat-page">
+
+    <section class="ai-chat-intro">
+        <div class="ai-main-icon">✦</div>
+        <span class="ai-status">● YOUR CAREER COMPANION</span>
+        <h1>Hey there! I'm <span>GIGGS Buddy.</span></h1>
+        <p>
+            Your personal career companion for finding opportunities,
+            developing skills and taking your next step.
+        </p>
+    </section>
+
+    <section class="ai-chat-card">
+
+        <div class="ai-chat-header">
+            <div class="ai-chat-avatar">✦</div>
+            <div>
+                <h3>GIGGS Buddy</h3>
+                <p>Career guidance assistant</p>
+            </div>
+            <span class="ai-online">Online</span>
+        </div>
+
+        <div class="ai-chat-messages" id="chatMessages">
+            <div class="ai-message">
+                <div class="message-avatar">✦</div>
+                <div class="message-bubble">
+                    Hi! Welcome to GIGGS. 👋
+                    <br><br>
+                    I'm here to help you navigate your student career journey.
+                    What would you like to explore today?
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-quick-prompts">
+            <button class="quick-prompt">💼 Find suitable gigs</button>
+            <button class="quick-prompt">📄 Improve my resume</button>
+            <button class="quick-prompt">🚀 Skills to learn</button>
+            <button class="quick-prompt">🎯 Career guidance</button>
+        </div>
+
+        <form class="ai-chat-input-area" id="chatForm">
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask GIGGS Buddy anything..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">➤</button>
+        </form>
+
+        <p class="ai-disclaimer">
+            ✦ GIGGS Buddy uses demo responses. Verify important career information independently.
+        </p>
+
+    </section>
+
+
+</main>
+
+<script>
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+const quickPrompts = document.querySelectorAll(".quick-prompt");
+
+function addMessage(message, sender) {
+    const messageDiv = document.createElement("div");
+    messageDiv.className = sender === "user"
+        ? "ai-message ai-user-message"
+        : "ai-message";
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = sender === "user" ? "👤" : "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    bubble.textContent = message;
+
+    if (sender === "user") {
+        messageDiv.appendChild(bubble);
+    } else {
+        messageDiv.appendChild(avatar);
+        messageDiv.appendChild(bubble);
+    }
+
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getBuddyResponse(message) {
+    const text = message.toLowerCase();
+
+    if (text.includes("gig") || text.includes("job") || text.includes("internship")) {
+        return "Great! 💼 Start by exploring opportunities that match your interests and available time. Visit our Explore Gigs page to browse illustrative listings across technology, design, teaching and more. Remember to check eligibility and verify employers before applying!";
+    }
+
+    if (text.includes("resume") || text.includes("cv")) {
+        return "A strong student resume should highlight your education, technical skills, projects, certifications and achievements. Keep it clear, relevant and ideally one page. You can also try the Resume Builder in our Career Growth section! 📄";
+    }
+
+    if (text.includes("skill") || text.includes("learn")) {
+        return "Start with skills connected to your career interests! 🚀 For web development, consider HTML, CSS, JavaScript and Git. Build small projects to practise what you learn, and add your best work to your portfolio.";
+    }
+
+    if (text.includes("interview")) {
+        return "Interview preparation starts with understanding the role, practising common questions and being able to explain your projects clearly. Try speaking your answers aloud and prepare examples of how you solved problems. 🎯";
+    }
+
+    if (text.includes("career") || text.includes("future") || text.includes("guidance")) {
+        return "Your career journey doesn't need to be figured out all at once! 🌱 Explore different fields, build practical skills, work on projects and learn from each opportunity. Consistency matters more than having everything planned today.";
+    }
+
+    if (text.includes("hello") || text.includes("hi") || text.includes("hey")) {
+        return "Hey there! 👋 Welcome to GIGGS. You can ask me about gigs, internships, resumes, skills or career planning. What would you like to explore?";
+    }
+
+    if (text.includes("thank")) {
+        return "You're welcome! 💜 Keep learning, keep building and keep exploring. GIGGS is cheering on your journey!";
+    }
+
+    return "That's a good question! 💜 I can currently help with general guidance about gigs, internships, resumes, skills and career planning. Try asking me about one of these topics!";
+}
+
+function sendMessage(message) {
+    const cleanMessage = message.trim();
+
+    if (!cleanMessage) return;
+
+    addMessage(cleanMessage, "user");
+
+    chatInput.value = "";
+
+    setTimeout(() => {
+        const response = getBuddyResponse(cleanMessage);
+        addMessage(response, "bot");
+    }, 500);
+}
+
+chatForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendMessage(chatInput.value);
+});
+
+quickPrompts.forEach(button => {
+    button.addEventListener("click", function() {
+        sendMessage(button.textContent.replace(/^[^\w]+/, ""));
+    });
+});
+</script>
+
+</body>
+</html>

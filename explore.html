@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Opportunities | GIGGS</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">GIGGS<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html" class="active">Explore Gigs</a>
+            <a href="career-growth.html">Career Growth</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#" class="login-btn">Log in</a>
+            <a href="#" class="signup-btn">Get Started ↗</a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Open navigation menu">☰</button>
+    </header>
+
+    <main class="explore-page">
+
+        <!-- PAGE INTRO -->
+        <section class="explore-intro">
+
+            <span class="section-tag">EXPLORE POSSIBILITIES</span>
+
+            <h1>Explore Part-Time Jobs</h1>
+
+            <p>
+                From your neighborhood to your laptop.
+                Browse opportunities across different industries
+                and find work that fits your student life.
+            </p>
+
+            <span class="listing-note">
+                All listings are illustrative
+            </span>
+
+        </section>
+
+        <!-- OPPORTUNITY CATEGORIES -->
+        <section class="explore-categories">
+
+            <div class="explore-category-grid">
+
+                <button class="explore-category active" data-category="all">
+                    <span>▦</span>
+                    <strong>All gigs</strong>
+                </button>
+
+                <button class="explore-category" data-category="retail">
+                    <span>♙</span>
+                    <strong>Retail & hospitality</strong>
+                </button>
+
+                <button class="explore-category" data-category="admin">
+                    <span>☏</span>
+                    <strong>Admin & support</strong>
+                </button>
+
+                <button class="explore-category" data-category="teaching">
+                    <span>🎓</span>
+                    <strong>Teaching & language</strong>
+                </button>
+
+                <button class="explore-category" data-category="creative">
+                    <span>◉</span>
+                    <strong>Creative & media</strong>
+                </button>
+
+                <button class="explore-category" data-category="tech">
+                    <span>&lt;/&gt;</span>
+                    <strong>Tech & digital</strong>
+                </button>
+
+                <button class="explore-category" data-category="events">
+                    <span>▣</span>
+                    <strong>Events & campus</strong>
+                </button>
+
+                <button class="explore-category" data-category="local">
+                    <span>⌖</span>
+                    <strong>Local services</strong>
+                </button>
+
+                <button class="explore-category" data-category="internships">
+                    <span>▤</span>
+                    <strong>Internships</strong>
+                </button>
+
+            </div>
+
+        </section>
+
+<!-- ADVANCED FILTER PANEL -->
+<section class="filter-panel" id="gig-filters">
+
+    <div class="filter-panel-heading">
+        <h2>Find your kind of work</h2>
+        <button type="button" id="resetFilters">Reset filters</button>
+    </div>
+
+    <div class="filter-grid">
+
+        <div class="filter-field">
+            <label for="locationFilter">Location</label>
+            <select id="locationFilter">
+                <option value="all">Any location</option>
+                <option value="pune">Pune</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="nagpur">Nagpur</option>
+                <option value="nanded">Nanded</option>
+                <option value="remote">Remote location</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="modeFilter">Work mode</label>
+            <select id="modeFilter">
+                <option value="all">Any mode</option>
+<option value="remote">Remote</option>
+<option value="onsite">On-site</option>
+<option value="hybrid">Hybrid</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="scheduleFilter">Schedule</label>
+            <select id="scheduleFilter">
+                <option value="all">Any schedule</option>
+                <option value="weekdays">Weekdays</option>
+                <option value="weekends">Weekends</option>
+                <option value="flexible">Flexible hours</option>
+                <option value="evening">Evening shifts</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="payFilter">Minimum pay</label>
+            <select id="payFilter">
+                <option value="0">Any pay</option>
+                <option value="3000">₹3,000+</option>
+                <option value="5000">₹5,000+</option>
+                <option value="8000">₹8,000+</option>
+                <option value="10000">₹10,000+</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="skillsFilter">Skills</label>
+            <select id="skillsFilter">
+                <option value="all">Any skill</option>
+                <option value="design">Design</option>
+                <option value="writing">Writing</option>
+                <option value="communication">Communication</option>
+                <option value="programming">Programming</option>
+                <option value="teaching">Teaching</option>
+                <option value="marketing">Marketing</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="durationFilter">Duration</label>
+            <select id="durationFilter">
+                <option value="all">Any duration</option>
+                <option value="short">Less than 1 month</option>
+                <option value="medium">1–3 months</option>
+                <option value="long">3+ months</option>
+            </select>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GIG SEARCH AND RESULTS -->
+<section class="gig-results-section">
+
+    <div class="results-top">
+
+        <div>
+            <span class="section-tag">YOUR NEXT OPPORTUNITY</span>
+            <h2>Discover available gigs.</h2>
+            <p>Find work that matches your skills, interests and schedule.</p>
+        </div>
+
+        <span class="results-count" id="resultsCount">
+            Opportunities
+        </span>
+
+    </div>
+
+    <div class="explore-search">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+            type="text"
+            id="exploreSearch"
+            placeholder="Search job titles, companies or skills..."
+        >
+
+        <button type="button" id="exploreSearchBtn">
+            Search
+        </button>
+
+    </div>
+
+    <div class="results-toolbar">
+
+        <p>Explore opportunities across different industries.</p>
+
+        <div class="sort-control">
+            <label for="sortGigs">Sort by:</label>
+            <select id="sortGigs">
+                <option value="recommended">Recommended</option>
+                <option value="pay-high">Highest pay</option>
+                <option value="pay-low">Lowest pay</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- GIG CARDS WILL BE ADDED HERE -->
+
+   
+<div class="explore-gig-grid" id="exploreGigGrid">
+
+    <!-- GIG 1 -->
+    <article class="explore-gig-card"
+        data-category="tech"
+        data-location="remote"
+        data-mode="remote"
+        data-type="internship"
+        data-schedule="flexible"
+        data-pay="10000"
+        data-skills="programming"
+        data-duration="medium">
+
+        <div class="explore-card-top">
+            <div class="explore-company-icon tech-icon">&lt;/&gt;</div>
+            <button class="explore-save" aria-label="Save gig">♡</button>
+        </div>
+
+        <span class="explore-gig-type">REMOTE · INTERNSHIP</span>
+        <h3>Frontend Developer Intern</h3>
+        <a href="gig-details.html?gig=frontend" class="gig-details-link">
+    View Details ↗
+</a>
+        <p class="explore-company">TechNova Solutions</p>
+
+        <p class="explore-description">
+            Build responsive websites and collaborate on real-world projects.
+        </p>
+
+        <div class="explore-tags">
+            <span>HTML/CSS</span>
+            <span>JavaScript</span>
+        </div>
+
+        <div class="explore-details">
+            <span>📍 Remote</span>
+            <span>🕒 Flexible</span>
+        </div>
+
+        <div class="explore-card-bottom">
+            <div>
+                <small>Monthly stipend</small>
+                <strong>₹8,000 – ₹12,000</strong>
+            </div>
+            <button class="explore-apply" type="button">Apply ↗</button>
+        </div>
+    </article>
+
+    <!-- GIG 2 -->
+    <article class="explore-gig-card"
+        data-category="creative"
+        data-location="pune"
+        data-mode="hybrid"
+        data-type="part-time"
+        data-schedule="weekends"
+        data-pay="6000"
+        data-skills="design"
+        data-duration="medium">
+
+        <div class="explore-card-top">
+            <div class="explore-company-icon creative-icon">✦</div>
+            <button class="explore-save" aria-label="Save gig">♡</button>
+        </div>
+
+        <span class="explore-gig-type">HYBRID · PART-TIME</span>
+        <h3>Social Media Designer</h3>
+        <a href="gig-details.html?gig=social-media" class="gig-details-link">
+    View Details ↗
+</a>
+        <p class="explore-company">Creative Studio</p>
+
+        <p class="explore-description">
+            Design engaging social media creatives and promotional graphics.
+        </p>
+
+        <div class="explore-tags">
+            <span>Canva</span>
+            <span>Graphic Design</span>
+        </div>
+
+        <div class="explore-details">
+            <span>📍 Pune</span>
+            <span>🕒 Weekends</span>
+        </div>
+
+        <div class="explore-card-bottom">
+            <div>
+                <small>Monthly stipend</small>
+                <strong>₹5,000 – ₹8,000</strong>
+            </div>
+            <button class="explore-apply" type="button">Apply ↗</button>
+        </div>
+    </article>
+
+    <!-- GIG 3 -->
+    <article class="explore-gig-card"
+        data-category="teaching"
+        data-location="nagpur"
+        data-mode="onsite"
+        data-type="part-time"
+        data-schedule="evening"
+        data-pay="5000"
+        data-skills="teaching"
+        data-duration="long">
+
+        <div class="explore-card-top">
+            <div class="explore-company-icon teaching-icon">✎</div>
+            <button class="explore-save" aria-label="Save gig">♡</button>
+        </div>
+
+        <span class="explore-gig-type">ON-SITE · PART-TIME</span>
+        <h3>Junior Academic Tutor</h3>
+        <a href="gig-details.html?gig=tutor" class="gig-details-link">
+    View Details ↗
+</a>
+        <p class="explore-company">BrightPath Learning</p>
+
+        <p class="explore-description">
+            Help school students understand subjects and prepare for exams.
+        </p>
+
+        <div class="explore-tags">
+            <span>Teaching</span>
+            <span>Communication</span>
+        </div>
+
+        <div class="explore-details">
+            <span>📍 Nagpur</span>
+            <span>🕒 Evenings</span>
+        </div>
+
+        <div class="explore-card-bottom">
+            <div>
+                <small>Monthly stipend</small>
+                <strong>₹4,000 – ₹6,000</strong>
+            </div>
+            <button class="explore-apply" type="button">Apply ↗</button>
+        </div>
+    </article>
+
+    <!-- GIG 4 -->
+    <article class="explore-gig-card"
+        data-category="retail"
+        data-location="mumbai"
+        data-mode="onsite"
+        data-type="part-time"
+        data-schedule="weekends"
+        data-pay="5000"
+        data-skills="communication"
+        data-duration="short">
+
+        <div class="explore-card-top">
+            <div class="explore-company-icon retail-icon">▣</div>
+            <button class="explore-save" aria-label="Save gig">♡</button>
+        </div>
+
+        <span class="explore-gig-type">ON-SITE · PART-TIME</span>
+        <h3>Retail Store Associate</h3>
+        <a href="gig-details.html?gig=retail" class="gig-details-link">
+    View Details ↗
+</a>
+        <p class="explore-company">Urban Lifestyle Store</p>
+
+        <p class="explore-description">
+            Assist customers, organise products and support daily store activities.
+        </p>
+
+        <div class="explore-tags">
+            <span>Customer Service</span>
+            <span>Communication</span>
+        </div>
+
+        <div class="explore-details">
+            <span>📍 Mumbai</span>
+            <span>🕒 Weekends</span>
+        </div>
+
+        <div class="explore-card-bottom">
+            <div>
+                <small>Monthly stipend</small>
+                <strong>₹5,000 – ₹7,000</strong>
+            </div>
+            <button class="explore-apply" type="button">Apply ↗</button>
+        </div>
+    </article>
+
+    <!-- GIG 5 -->
+    <article class="explore-gig-card"
+        data-category="admin"
+        data-location="nanded"
+        data-mode="hybrid"
+        data-type="freelance"
+        data-schedule="flexible"
+        data-pay="3000"
+        data-skills="communication"
+        data-duration="short">
+
+        <div class="explore-card-top">
+            <div class="explore-company-icon admin-icon">▤</div>
+            <button class="explore-save" aria-label="Save gig">♡</button>
+        </div>
+
+        <span class="explore-gig-type">HYBRID · FREELANCE</span>
+        <h3>Virtual Administrative Assistant</h3>
+        <a href="gig-details.html?gig=assistant" class="gig-details-link">
+    View Details ↗
+</a>
+        <p class="explore-company">OrganisePro</p>
+
+        <p class="explore-description">
+            Help manage documents, organise schedules and handle basic coordination.
+        </p>
+
+        <div class="explore-tags">
+            <span>Organisation</span>
+            <span>Communication</span>
+        </div>
+
+        <div class="explore-details">
+            <span>📍 Nanded</span>
+            <span>🕒 Flexible</span>
+        </div>
+
+        <div class="explore-card-bottom">
+            <div>
+                <small>Per project</small>
+                <strong>₹3,000 – ₹5,000</strong>
+            </div>
+            <button class="explore-apply" type="button">Apply ↗</button>
+        </div>
+    </article>
+
+    <!-- GIG 6 -->
+    <article class="explore-gig-card"
+        data-category="events"
+        data-location="pune"
+        data-mode="onsite"
+        data-type="contract"
+        data-schedule="weekends"
+        data-pay="3000"
+        data-skills="communication"
+        data-duration="short">
+
+        <div class="explore-card-top">
+            <div class="explore-company-icon events-icon">✧</div>
+            <button class="explore-save" aria-label="Save gig">♡</button>
+        </div>
+
+        <span class="explore-gig-type">ON-SITE · EVENT WORK</span>
+        <h3>Campus Event Coordinator</h3>
+        <a href="gig-details.html?gig=event" class="gig-details-link">
+    View Details ↗
+</a>
+        <p class="explore-company">EventSphere</p>
+
+        <p class="explore-description">
+            Support event planning, registrations and on-ground coordination.
+        </p>
+
+        <div class="explore-tags">
+            <span>Teamwork</span>
+            <span>Coordination</span>
+        </div>
+
+        <div class="explore-details">
+            <span>📍 Pune</span>
+            <span>🕒 Weekends</span>
+        </div>
+
+        <div class="explore-card-bottom">
+            <div>
+                <small>Per event</small>
+                <strong>₹2,000 – ₹4,000</strong>
+            </div>
+            <button class="explore-apply" type="button">Apply ↗</button>
+        </div>
+    </article>
+
+</div>
+
+
+    <p class="no-results" id="noResults" hidden>
+        No opportunities found. Try changing your search or filters.
+    </p>
+
+</section>
+
+    </main>
+
+<!-- APPLICATION MODAL -->
+<div class="application-modal" id="applicationModal">
+    <div class="application-box">
+        <button class="close-application" id="closeApplication">×</button>
+
+        <span class="section-tag">YOUR NEXT STEP</span>
+        <h2>Apply for this <span>opportunity.</span></h2>
+        <p class="application-subtitle" id="applicationGigTitle">
+            Complete your details to apply.
+        </p>
+
+        <form id="applicationForm">
+            <div class="application-field">
+                <label for="applicantName">Full Name</label>
+                <input type="text" id="applicantName" placeholder="Enter your name" required>
+            </div>
+
+            <div class="application-field">
+                <label for="applicantEmail">Email Address</label>
+                <input type="email" id="applicantEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="application-field">
+                <label for="applicantPhone">Phone Number</label>
+                <input type="tel" id="applicantPhone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="application-field">
+                <label for="applicantResume">Resume Link</label>
+                <input type="url" id="applicantResume" placeholder="Paste your Google Drive resume link">
+            </div>
+
+            <div class="application-field">
+                <label for="applicantMessage">Why are you suitable for this opportunity?</label>
+                <textarea id="applicantMessage" rows="4" placeholder="Tell the employer briefly about yourself..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-application">
+                Submit Application ↗
+            </button>
+
+            <p class="application-demo-note">
+                Demo application · Your details will not be sent to an employer.
+            </p>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
